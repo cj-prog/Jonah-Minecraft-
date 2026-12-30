@@ -158,7 +158,8 @@ Nur weitere Tools und Dienste (Budget 5 € pro Tag). Claude-Sessions zählen ni
   Überwachungsraum mit 6 Live-Bildschirmen (Alarm antippen → hinfliegen). Als Nächstes: Portal-Raum
   mit eigenen Superhelden-Freunden (keine bekannten Figuren). v14: Räume hinter Türen im Flur, Portal-Tür
   noch verschlossen – wartet auf Jonahs Helden (Namen, Fähigkeiten). v15: Fahrstuhl im Schrank, eigener
-  4-stelliger Geheim-Code (nur auf dem Gerät, Theo hilft beim Vergessen).
+  4-stelliger Geheim-Code (nur auf dem Gerät, Theo hilft beim Vergessen). v16: Portal-Raum → Helden-Basis
+  mit Blitz-Lina, Frosti und Felsbrocken-Ben (eigene Figuren), „Helden rufen" in Armee-Kämpfen.
 - **Ideen-Liste (von Session 1, „Das kann das Spiel noch nicht")** · offen · für Jonahs Auswahl:
   Fahrzeuge/Achterbahnen in der eigenen Welt, reitbare Drachen, Gebäude mit Innenräumen nach
   Wunsch, Jahreszeiten, mehrere Zonen gleichzeitig („im Norden Winter, im Süden Wüste"),
