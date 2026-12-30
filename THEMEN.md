@@ -14,12 +14,13 @@ oder Schlüssel hier.
 
 Jeder Punkt mit fester ID (`TT.MM-N`): Problem, Wege mit Folge, Empfehlung, fertige Antwort.
 
-**30.12-1 – Wo wohnt „Super Jona"?** (an Christian)
-- Weg A: als privates Artefakt in Claude (empfohlen für den Anfang): sofort spielbar, nicht
-  öffentlich, Jonah kann es mit Claude weiterbauen; teilen per Link möglich.
-- Weg B: eigenes Repo (z. B. bei `jonahs-kiste`) mit GitHub Pages wie JonahCraft: öffentlich,
-  offline-fähig, mit Versionen und Sessions wie bisher. Wechsel von A nach B geht später jederzeit.
-- Fertige Antwort: „30.12-1: Weg A"
+**30.12-1 – Wo wohnt „Super Jonah"?** (an Christian)
+- Jonah möchte es als richtiges Programm im Browser wie JonahCraft (kein Artefakt). Probe-Level
+  liegt als Artefakt und in Branch `thema-29-neues-spiel` unter `entwurf-super-jonah/`.
+- Weg A (empfohlen): Repo `jonahs-kiste/Super-Jonah` – Christian legt es als jonahs-kiste an
+  (öffentlich, mit README), lädt `cj-prog` als Mitarbeiter ein; später kein Umzug nötig.
+- Weg B: Repo `cj-prog/Super-Jonah` über das Formular – sofort, zieht später mit um.
+- Beide: GitHub Pages an, keine Kosten. Fertige Antwort: „30.12-1: Weg A"
 
 ## Entschieden
 
