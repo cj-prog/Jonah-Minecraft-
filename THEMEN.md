@@ -141,7 +141,9 @@ Nur weitere Tools und Dienste (Budget 5 € pro Tag). Claude-Sessions zählen ni
   mit Umhang), Laser-Augen; wischen durch Wiese/Berge/Schloss, Türen → Kampf oder Rätsel;
   Levelende Kampf gegen Erzfeind, 10 Level. Jonah möchte es als Artefakt in Claude; Session 29 baut
   ein Probe-Level als privates Artefakt. Danach Wunsch: richtiges Programm → Repo
-  `jonahs-kiste/Super-Jonah` angelegt (30.12.), Session 29 zieht den Entwurf dorthin um.
+  `jonahs-kiste/Super-Jonah` angelegt (30.12.). v1 auf `main`, GitHub Pages an:
+  https://jonahs-kiste.github.io/Super-Jonah/ (Deploy erfolgreich, QR-Code an Jonah). Session 29
+  baut weiter nach Jonahs Wünschen.
 - **Ideen-Liste (von Session 1, „Das kann das Spiel noch nicht")** · offen · für Jonahs Auswahl:
   Fahrzeuge/Achterbahnen in der eigenen Welt, reitbare Drachen, Gebäude mit Innenräumen nach
   Wunsch, Jahreszeiten, mehrere Zonen gleichzeitig („im Norden Winter, im Süden Wüste"),
