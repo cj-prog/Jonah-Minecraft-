@@ -14,16 +14,11 @@ oder Schlüssel hier.
 
 Jeder Punkt mit fester ID (`TT.MM-N`): Problem, Wege mit Folge, Empfehlung, fertige Antwort.
 
-**30.12-1 – Wo wohnt „Super Jonah"?** (an Christian)
-- Jonah möchte es als richtiges Programm im Browser wie JonahCraft (kein Artefakt). Probe-Level
-  liegt als Artefakt und in Branch `thema-29-neues-spiel` unter `entwurf-super-jonah/`.
-- Weg A (empfohlen): Repo `jonahs-kiste/Super-Jonah` – Christian legt es als jonahs-kiste an
-  (öffentlich, mit README), lädt `cj-prog` als Mitarbeiter ein; später kein Umzug nötig.
-- Weg B: Repo `cj-prog/Super-Jonah` über das Formular – sofort, zieht später mit um.
-- Beide: GitHub Pages an, keine Kosten. Fertige Antwort: „30.12-1: Weg A"
-
 ## Entschieden
 
+- 30.12 – Christian/Jonah – 30.12-1: Weg A – „Super Jonah" wird ein richtiges Browser-Spiel im
+  eigenen Repo `jonahs-kiste/Super-Jonah` (öffentlich, cj-prog Mitarbeiter), GitHub Pages schaltet
+  Christian als Besitzer ein. Session 29 darf direkt auf `main` arbeiten, solange nur sie baut.
 - 15.11 – Christian – 15.11-1: Weg B – die Schlüssel der Eltern kommen mit in die
   Sicherungsdatei (beim Herunterladen Hinweis „gut aufheben, nicht weitergeben").
 - 15.11 – Christian – 02.11-1: so lassen (eine Sicherungsdatei pro Version). Später evtl.
@@ -145,7 +140,8 @@ Nur weitere Tools und Dienste (Budget 5 € pro Tag). Claude-Sessions zählen ni
   30.12.: Plan von Jonah bestätigt – „Super Jona": roter Superheld mit Umhang (an/aus, fliegen nur
   mit Umhang), Laser-Augen; wischen durch Wiese/Berge/Schloss, Türen → Kampf oder Rätsel;
   Levelende Kampf gegen Erzfeind, 10 Level. Jonah möchte es als Artefakt in Claude; Session 29 baut
-  ein Probe-Level als privates Artefakt. Frage 30.12-1 an Christian: Artefakt oder eigenes Repo.
+  ein Probe-Level als privates Artefakt. Danach Wunsch: richtiges Programm → Repo
+  `jonahs-kiste/Super-Jonah` angelegt (30.12.), Session 29 zieht den Entwurf dorthin um.
 - **Ideen-Liste (von Session 1, „Das kann das Spiel noch nicht")** · offen · für Jonahs Auswahl:
   Fahrzeuge/Achterbahnen in der eigenen Welt, reitbare Drachen, Gebäude mit Innenräumen nach
   Wunsch, Jahreszeiten, mehrere Zonen gleichzeitig („im Norden Winter, im Süden Wüste"),

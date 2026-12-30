@@ -17,6 +17,9 @@ Start: „du bist der Session-Manager" in einer Cloud-Session dieses Repos. Regi
     (Standard-Branch des Repos). Hier liegen auch Regeln und Register des Managers.
   - `cj-prog/Englisch-App` – Englisch-Lern-App. Hauptzweig: `claude/english-learning-app-kids-lp7lj4`
     (Standard-Branch des Repos).
+  - `jonahs-kiste/Super-Jonah` – Jonahs Superhelden-Spiel „Super Jonah" (seit 30.12.). Hauptzweig:
+    `main`. Konto `jonahs-kiste` gehört Christian; `cj-prog` ist Mitarbeiter (Schreibrechte),
+    Einstellungen wie Pages nur als `jonahs-kiste`.
 - Entwickler-Sessions: Cloud-Sessions dieser Repos, Titel „<Nr> <Thema>".
 - Branches: `thema-<nr>-<kurz>`. Cloud-Sessions bekommen von sich aus einen `claude/…`-Branch
   zugeteilt; der Startauftrag nennt deshalb den Themen-Branch ausdrücklich.
