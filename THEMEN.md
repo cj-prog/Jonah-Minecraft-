@@ -152,7 +152,8 @@ Nur weitere Tools und Dienste (Budget 5 € pro Tag). Claude-Sessions zählen ni
   schwächer mit, gibt Rätsel-Tipps; nur Vorname). v8: Theo wartet am Haus (Theo-Knopf ruft ihn), neuer
   Erfinder (noch ohne Namen) mit Werkstatt je Landschaft (7 Erfindungen) und Notfall-Drohne.
   v9: Theo auch mitten im Kampf rufbar. v10: Knopf „Wasser" (Wasserstrahl), Theo mit
-  Propellermütze fliegt mit. In Arbeit v11: Theos Haus und Werkstatt zum Hineingehen.
+  Propellermütze fliegt mit. v11: Theos Haus und Werkstatt zum Hineingehen (Erfindungen
+  vom Regal nehmen, Theo im Zimmer mitnehmen).
 - **Ideen-Liste (von Session 1, „Das kann das Spiel noch nicht")** · offen · für Jonahs Auswahl:
   Fahrzeuge/Achterbahnen in der eigenen Welt, reitbare Drachen, Gebäude mit Innenräumen nach
   Wunsch, Jahreszeiten, mehrere Zonen gleichzeitig („im Norden Winter, im Süden Wüste"),
