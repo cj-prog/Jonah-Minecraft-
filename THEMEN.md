@@ -131,6 +131,9 @@ Nur weitere Tools und Dienste (Budget 5 € pro Tag). Claude-Sessions zählen ni
   Session 1 (15.11.): Spielstand 4–400 KB passt in Firestore (1 MiB/Dokument), Filme nicht
   (bräuchten Cloud Storage, vermutlich kostenpflichtiger Blaze-Tarif – noch nachprüfen). Anderes
   Gerät geht nur mit Anmeldung oder Spielstand-Code. Empfehlung: vorerst bei der Datei bleiben.
+- **29 – Neues Spiel** · in Arbeit (Besprechung) · Wunsch vom 30.12. · Session „29 Neues Spiel"
+  (session_01ENoEgayNSkBfwkSVqEDzak), Branch `thema-29-neues-spiel`. Erst Idee und Plan besprechen,
+  nichts an JonahCraft ändern. Eigenes Repo später, nach Absprache mit Christian.
 - **Ideen-Liste (von Session 1, „Das kann das Spiel noch nicht")** · offen · für Jonahs Auswahl:
   Fahrzeuge/Achterbahnen in der eigenen Welt, reitbare Drachen, Gebäude mit Innenräumen nach
   Wunsch, Jahreszeiten, mehrere Zonen gleichzeitig („im Norden Winter, im Süden Wüste"),
