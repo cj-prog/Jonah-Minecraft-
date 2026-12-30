@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Super Jonah</title>
+<meta name="claude:search" content="Super Jonah ist ein buntes Superhelden-Spiel für das Tablet: Ein roter Held mit Umhang läuft durch eine Wiese, springt über Steine und fliegt über hohe Mauern. Hinter Türen warten Kämpfe gegen Roboter und Monster mit Schlagen, Treten und Laser-Augen sowie Rätsel, am Ende ein Kampf gegen den Erzfeind. Ein Seitwärts-Laufspiel mit Lebensbalken im Zeichentrick-Stil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b1b0e;--red:#e3262d;--blue:#1d3f6e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--blue);font-family:"Baloo 2",system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none}
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 16px;background:var(--red);color:#fff}
+h1{margin:0;font-size:clamp(24px,4vw,36px);line-height:1.05;font-weight:800;letter-spacing:.5px}
+#stars{font-size:20px;font-weight:800;white-space:nowrap}
+#game{position:relative;flex:1;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 140px);background:#fff;padding:6px 16px;border-radius:18px;font-size:18px;font-weight:800;box-shadow:0 3px 0 #0003;text-align:center;transition:opacity .3s;pointer-events:none}
+#capeBtn{position:absolute;left:12px;top:12px;width:72px;height:72px;border-radius:18px;border:4px solid #fff;background:#ffe9a8;box-shadow:0 4px 0 #0003;display:none;cursor:pointer;padding:4px}
+#capeBtn.on{display:block}
+#capeBtn svg{width:100%;height:100%}
+/* Kampf */
+#hud{position:absolute;inset:0;display:none;pointer-events:none}
+#hud.on{display:block}
+.bars{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:16px}
+.bar{flex:1;color:#fff;font-weight:800;font-size:17px;text-shadow:0 2px 0 #0006}
+.bar div{height:22px;border-radius:12px;background:#0005;border:3px solid #fff;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;width:100%;background:var(--red);transition:width .25s}
+.bar.r{text-align:right}.bar.r i{margin-left:auto}
+.moves{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:14px;pointer-events:auto}
+.moves button{width:92px;height:92px;border-radius:50%;border:4px solid #fff;background:var(--red);color:#fff;font:800 15px "Baloo 2",sans-serif;box-shadow:0 5px 0 #0005;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.moves button b{font-size:34px;line-height:1.1}
+.moves button:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}
+.moves button:disabled{opacity:.45}
+/* Rätsel */
+#room{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 35%,#7a4fd0,#3a1f6e 75%);overflow:auto}
+#room.on{display:flex}
+#box{width:min(600px,100%);background:#fff8e8;border-radius:28px;padding:20px 18px 24px;text-align:center;box-shadow:0 8px 0 #0004}
+#box h2{margin:0 0 6px;font-size:clamp(26px,5vw,38px);line-height:1.05}
+#box p{margin:0 0 12px;font-size:18px}
+.tries{font-size:26px;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.opts button,.big{min-width:84px;min-height:60px;border:0;border-radius:18px;font:800 26px "Baloo 2",sans-serif;background:var(--red);color:#fff;box-shadow:0 5px 0 #8f1418;cursor:pointer;padding:4px 18px}
+.opts button:active,.big:active{transform:translateY(3px);box-shadow:0 2px 0 #8f1418}
+.big{font-size:22px;margin-top:14px;background:#2e9be0;box-shadow:0 5px 0 #1b6aa0}
+.col{width:80px;height:80px;border-radius:20px!important;border:4px solid #fff!important}
+.col.lit{outline:6px solid var(--ink);transform:scale(1.08)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:420px;margin:0 auto}
+.grid button{aspect-ratio:1;border:0;border-radius:12px;background:#ffe2b8;font-size:28px;cursor:pointer;padding:0}
+.word{font-size:34px;font-weight:800;letter-spacing:6px;min-height:50px}
+.villain{font-size:56px;line-height:1}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header><h1>Super Jonah</h1><div id="stars">Level 1 · ⭐ 0 / 3</div></header>
+  <div id="game">
+    <canvas id="c"></canvas>
+    <div id="hint">Wisch mit dem Finger, dann läuft Super Jonah! 👉</div>
+    <button id="capeBtn" aria-label="Umhang wieder anziehen"><svg viewBox="0 0 60 60"><path d="M14 8h32l8 46c-8 4-36 4-44 0z" fill="#e3262d"/><text x="30" y="40" font-size="18" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">SJ</text></svg></button>
+    <div id="hud">
+      <div class="bars"><div class="bar">Super Jonah<div><i id="hpH"></i></div></div><div class="bar r"><span id="enName">Gegner</span><div><i id="hpE"></i></div></div></div>
+      <div class="moves">
+        <button id="mPunch"><b>👊</b>Schlagen</button>
+        <button id="mKick"><b>🦶</b>Treten</button>
+        <button id="mLaser"><b>👀</b>Laser</button>
+      </div>
+    </div>
+    <div id="room"><div id="box"></div></div>
+  </div>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const hint=$('hint'),room=$('room'),box=$('box'),hud=$('hud'),capeBtn=$('capeBtn');
+
+// ---------- Die Welt von Level 1 ----------
+const WORLD=3400;
+const rocks=[420,1150,1950];                 // kleine Steine: drüber springen
+const walls=[{x:2700,h:230}];                // hohe Mauer: drüber fliegen
+const doors=[
+  {x:760, col:'#2e9be0',kind:'kampf',foe:'robo'},
+  {x:1550,col:'#4caf50',kind:'raetsel'},
+  {x:2350,col:'#ff9a1f',kind:'entfuehrt'},
+  {x:3150,col:'#6b2fb8',kind:'boss',big:true}
+];
+const S={x:150,y:0,vy:0,dir:1,cape:true,done:[]};
+try{const d=JSON.parse(localStorage.getItem('superjona1')||'{}');if(Array.isArray(d.done))S.done=d.done;if(typeof d.cape==='boolean')S.cape=d.cape}catch(e){}
+function save(){try{localStorage.setItem('superjona1',JSON.stringify({done:S.done,cape:S.cape}))}catch(e){}}
+
+let W=0,H=0,cam=0,last=0,t=0,walkT=0,mode='laufen',openT=0,inT=0,cur=-1,target=null,flying=false;
+let drag=null; // Finger: {sx,sy,x,y,t,moved}
+function resize(){const r=cv.parentElement.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',resize);
+const GY=()=>H*0.76;
+const say=(s)=>{hint.textContent=s;hint.style.opacity=1};
+function showStars(){$('stars').textContent='Level 1 · ⭐ '+S.done.length+' / 3'}
+function capeUI(){capeBtn.classList.toggle('on',!S.cape&&mode==='laufen')}
+
+// ---------- Figuren zeichnen ----------
+function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+// Super Jonah, Füße bei (0,0), schaut nach rechts
+function hero(x,y,s,dir,o={}){
+  const sw=o.walk?Math.sin(walkT*12):0,fly=o.fly;
+  g.save();g.translate(x,y);g.scale(dir*s,s);
+  if(o.cape){ // Umhang hinten
+    const wv=Math.sin(t*8)*5;
+    g.fillStyle='#b5151b';g.beginPath();g.moveTo(-6,-64);
+    if(fly){g.lineTo(-62,-58+wv);g.lineTo(-58,-38-wv);g.lineTo(-8,-34)}
+    else{g.lineTo(-24-(o.walk?8:0),-6+wv);g.lineTo(-2,-4);g.lineTo(6,-62)}
+    g.closePath();g.fill();
+    g.fillStyle='#fff';g.font='800 11px sans-serif';g.textAlign='center';
+    if(fly)g.fillText('SJ',-36,-44);else g.fillText('SJ',-12,-26);
+  }
+  g.lineCap='round';
+  // Beine
+  g.strokeStyle='#d01f26';g.lineWidth=10;g.beginPath();
+  if(fly){g.moveTo(-4,-30);g.lineTo(-20,-24);g.moveTo(4,-30);g.lineTo(-14,-18)}
+  else{g.moveTo(-5,-30);g.lineTo(-5+sw*10,-5);g.moveTo(5,-30);g.lineTo(5-sw*10,-5)}
+  g.stroke();
+  // Körper
+  g.fillStyle='#e3262d';rr(-17,-68,34,42,12);
+  g.fillStyle='#fff';g.font='800 15px sans-serif';g.textAlign='center';g.fillText('SJ',0,-42);
+  // Arme
+  g.strokeStyle='#e3262d';g.lineWidth=9;g.beginPath();
+  if(o.punch){g.moveTo(10,-58);g.lineTo(40,-56)}else if(fly){g.moveTo(10,-60);g.lineTo(32,-76)}else{g.moveTo(10,-60);g.lineTo(14+sw*8,-36)}
+  g.moveTo(-10,-60);g.lineTo(-14-sw*8,-36);g.stroke();
+  if(o.punch){g.fillStyle='#e3262d';g.beginPath();g.arc(42,-56,8,0,7);g.fill()}
+  if(o.kick){g.strokeStyle='#d01f26';g.lineWidth=10;g.beginPath();g.moveTo(5,-30);g.lineTo(38,-34);g.stroke()}
+  // Kopf: normales Gesicht, dunkle Haare
+  g.fillStyle='#ffd2a8';g.beginPath();g.arc(0,-85,18,0,7);g.fill();
+  g.fillStyle='#5a3a1e';g.beginPath();g.arc(-2,-89,18,Math.PI*1.02,Math.PI*1.9);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(8,-86,4.5,0,7);g.fill();
+  g.fillStyle='#2b1b0e';g.beginPath();g.arc(9.5,-86,2.4,0,7);g.fill();
+  g.strokeStyle='#2b1b0e';g.lineWidth=2.5;g.beginPath();g.arc(7,-79,5,0.2,1.4);g.stroke();
+  g.restore();
+}
+// Gegner: Roboter, Monster, Erzfeind (größer, wechselt die Farbe)
+function foe(kind,x,y,s,o={}){
+  g.save();g.translate(x,y);g.scale(-s,s); // schaut nach links
+  const hit=o.hit>0;
+  if(kind==='robo'){
+    g.fillStyle=hit?'#fff':'#8fa3b8';rr(-22,-70,44,46,8);rr(-16,-102,32,28,6);
+    g.fillStyle='#55697e';g.fillRect(-14,-24,10,24);g.fillRect(4,-24,10,24);
+    g.strokeStyle='#55697e';g.lineWidth=3;g.beginPath();g.moveTo(0,-102);g.lineTo(0,-116);g.stroke();
+    g.fillStyle='#ff3b3b';g.beginPath();g.arc(0,-118,5,0,7);g.fill();
+    g.fillStyle='#ffe14a';g.fillRect(2,-94,10,7);
+    g.fillStyle='#55697e';g.fillRect(-10,-58,20,4);g.fillRect(-10,-48,20,4);
+  }else{
+    const hue=(t*90)%360,c=hit?'#fff':'hsl('+hue+',75%,45%)',c2='hsl('+((hue+40)%360)+',70%,30%)';
+    g.fillStyle=c2;g.beginPath();g.moveTo(-10,-74);g.lineTo(-44,-6);g.lineTo(6,-10);g.closePath();g.fill(); // Umhang
+    g.strokeStyle=c;g.lineWidth=12;g.lineCap='round';
+    g.beginPath();g.moveTo(-6,-34);g.lineTo(-8,-4);g.moveTo(6,-34);g.lineTo(8,-4);g.stroke();
+    g.fillStyle=c;rr(-20,-78,40,48,12);
+    g.lineWidth=10;g.beginPath();g.moveTo(-12,-70);g.lineTo(-18,-42);g.moveTo(12,-70);g.lineTo(o.atk?44:18,o.atk?-66:-42);g.stroke();
+    g.beginPath();g.arc(0,-96,19,0,7);g.fill();
+    g.fillStyle=c2;g.beginPath();g.moveTo(-14,-108);g.lineTo(-20,-128);g.lineTo(-6,-112);g.moveTo(14,-108);g.lineTo(20,-128);g.lineTo(6,-112);g.fill(); // Hörner
+    g.fillStyle='#ffef3a';g.beginPath();g.moveTo(2,-100);g.lineTo(14,-96);g.lineTo(2,-93);g.fill();
+    g.strokeStyle='#2b1b0e';g.lineWidth=3;g.beginPath();g.moveTo(2,-84);g.lineTo(14,-86);g.stroke();
+    g.fillStyle='#2b1b0e';g.font='800 14px sans-serif';g.textAlign='center';g.fillText('⚡',0,-48);
+  }
+  g.restore();
+}
+
+// ---------- Landschaft ----------
+function cloud(x,y,s){g.fillStyle='#fff';g.beginPath();g.arc(x,y,22*s,0,7);g.arc(x+26*s,y-10*s,28*s,0,7);g.arc(x+56*s,y,22*s,0,7);g.fill()}
+function drawDoor(d,i){
+  const gy=GY(),x=d.x-cam,w=d.big?110:84,h=d.big?180:140;
+  if(x<-160||x>W+160)return;
+  g.fillStyle=d.big?'#4a4a5a':'#9a8b7b';g.beginPath();g.roundRect(x-w/2-14,gy-h-16,w+28,h+16,[60,60,0,0]);g.fill();
+  g.fillStyle='#1c1028';g.beginPath();g.roundRect(x-w/2,gy-h,w,h,[50,50,0,0]);g.fill();
+  const o=(i===cur&&mode!=='laufen')?openT:0,ww=w*(1-o*0.85);
+  g.fillStyle=d.col;g.beginPath();g.roundRect(x-w/2,gy-h,ww,h,[50,o>0.1?6:50,0,0]);g.fill();
+  g.fillStyle='#0002';g.fillRect(x-w/2+ww*.18,gy-h*.62,ww*.64,5);g.fillRect(x-w/2+ww*.18,gy-h*.3,ww*.64,5);
+  g.fillStyle='#ffd23f';g.beginPath();g.arc(x-w/2+ww-14,gy-h*.45,7,0,7);g.fill();
+  g.font='800 30px "Baloo 2",sans-serif';g.textAlign='center';
+  const lab=S.done.includes(i)?'⭐':d.big?'😈':d.kind==='kampf'?'👊':d.kind==='raetsel'?'❓':'🆘';
+  g.fillText(lab,x,gy-h-26);
+}
+function draw(){
+  const gy=GY();
+  const sky=g.createLinearGradient(0,0,0,gy);sky.addColorStop(0,'#4fb8ff');sky.addColorStop(1,'#cdeeff');
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  g.fillStyle='#ffe066';g.beginPath();g.arc(W-80,70,36,0,7);g.fill();
+  for(let i=0;i<9;i++)cloud(((i*430-cam*.2)%(W+400)+W+400)%(W+400)-200,46+(i%3)*38,.8+(i%2)*.3);
+  // Berge in der Ferne (das nächste Level!)
+  for(let i=0;i<14;i++){const mx=i*300-cam*.3;g.fillStyle=i%2?'#8aa0c8':'#7a90bb';g.beginPath();g.moveTo(mx-180,gy);g.lineTo(mx,gy-200-(i%3)*40);g.lineTo(mx+180,gy);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(mx-30,gy-170-(i%3)*40+3);g.lineTo(mx,gy-200-(i%3)*40);g.lineTo(mx+30,gy-170-(i%3)*40+3);g.fill()}
+  for(let i=0;i<12;i++){g.fillStyle=i%2?'#7fd36b':'#69c257';g.beginPath();g.ellipse(i*340-cam*.55,gy,250,110+(i%3)*30,0,Math.PI,0);g.fill()}
+  g.fillStyle='#4caf50';g.fillRect(0,gy,W,H-gy);
+  g.fillStyle='#d9b77a';g.fillRect(0,gy+4,W,22);
+  for(let i=0;i<70;i++){const fx=i*90+40-cam;if(fx<-20||fx>W+20)continue;g.fillStyle=['#fff','#ff6bb5','#ffd23f'][i%3];g.beginPath();g.arc(fx,gy+42+(i%4)*12,5,0,7);g.fill()}
+  // Steine
+  rocks.forEach(r=>{const x=r-cam;g.fillStyle='#8c8c96';g.beginPath();g.ellipse(x,gy,30,38,0,Math.PI,0);g.fill();g.fillStyle='#a9a9b3';g.beginPath();g.ellipse(x-8,gy-20,10,8,0,0,7);g.fill()});
+  // Mauer
+  walls.forEach(w=>{const x=w.x-cam;g.fillStyle='#b5523a';g.fillRect(x-26,gy-w.h,52,w.h);g.fillStyle='#0002';for(let k=0;k<w.h;k+=22)g.fillRect(x-26,gy-k-2,52,3)});
+  doors.forEach(drawDoor);
+  // Held
+  if(mode==='laufen'||mode==='auf'||mode==='rein'){
+    const sc=mode==='rein'?Math.max(.05,1-inT*.6):1;
+    const moving=(drag&&drag.moved)||target!==null||mode==='rein';
+    hero(S.x-cam,gy-S.y,sc,S.dir,{cape:S.cape,walk:moving&&S.y<1,fly:flying&&S.y>1});
+  }
+}
+
+// ---------- Laufen, Springen, Fliegen ----------
+function blocked(nx){
+  for(const r of rocks)if(Math.abs(nx-r)<34&&S.y<36)return 'stein';
+  for(const w of walls)if(Math.abs(nx-w.x)<40&&S.y<w.h)return 'mauer';
+  return false;
+}
+function step(dt){
+  let v=0;
+  if(drag&&drag.moved){const dx=drag.x-drag.sx;if(Math.abs(dx)>14)v=Math.max(-1,Math.min(1,dx/90));}
+  else if(target!==null){const dx=doors[target].x-S.x;if(Math.abs(dx)<6&&S.y<1){S.x=doors[target].x;openDoor(target);target=null}else v=Math.sign(dx)*.9}
+  if(v){S.dir=Math.sign(v);const nx=Math.max(40,Math.min(WORLD-60,S.x+v*300*dt)),b=blocked(nx);
+    if(!b){S.x=nx;walkT+=dt}else{if(b==='mauer')say(S.cape?'Zu hoch! Wisch nach oben und flieg drüber! 🦸':'Zu hoch! Zieh deinen Umhang an, dann kannst du fliegen! 🔴');else say('Wisch nach oben zum Springen! ⬆️');if(target!==null)target=null}}
+  // Fliegen: Finger nach oben halten, nur mit Umhang
+  if(flying&&S.cape&&drag){S.vy=Math.min(S.vy+900*dt,240);if(S.y>320)S.vy=Math.min(S.vy,0)}
+  else S.vy-=(flying&&S.cape?600:1500)*dt;
+  S.y+=S.vy*dt;
+  if(S.y<=0){S.y=0;S.vy=0;if(!drag)flying=false}
+  // Nicht in einer Mauer oder einem Stein landen
+  if(blocked(S.x)&&S.vy<0){for(const w of walls)if(Math.abs(S.x-w.x)<40){S.y=Math.max(S.y,w.h);S.vy=0}for(const r of rocks)if(Math.abs(S.x-r)<34){S.y=Math.max(S.y,36);S.vy=0}}
+}
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;
+  if(mode==='laufen')step(dt);
+  else if(mode==='auf'){openT=Math.min(1,openT+dt*2.2);if(openT>=1){mode='rein';inT=0}}
+  else if(mode==='rein'){inT+=dt*1.6;walkT+=dt;if(inT>=1)enter(cur)}
+  if(mode==='kampf')fightStep(dt);
+  cam+=((S.x-W*.4)-cam)*Math.min(1,dt*6);cam=Math.max(0,Math.min(WORLD-W,cam));
+  if(mode==='kampf')drawFight();else draw();
+  requestAnimationFrame(loop);
+}
+
+// ---------- Finger ----------
+const game=$('game');
+cv.addEventListener('pointerdown',e=>{
+  if(mode!=='laufen')return;
+  cv.setPointerCapture(e.pointerId);
+  drag={sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,t:performance.now(),moved:false,up:false};target=null;
+});
+cv.addEventListener('pointermove',e=>{
+  if(!drag)return;drag.x=e.clientX;drag.y=e.clientY;
+  const dx=drag.x-drag.sx,dy=drag.y-drag.sy;
+  if(Math.hypot(dx,dy)>14)drag.moved=true;
+  if(dy<-40&&!drag.up){drag.up=true;
+    if(S.y<1){S.vy=560;hint.style.opacity=0}           // Sprung
+    if(S.cape)flying=true;                              // mit Umhang: weiter hoch = fliegen
+  }
+  if(drag.up&&dy>-20)flying=false;
+});
+function endDrag(e){
+  if(!drag)return;
+  const d=drag;drag=null;flying=false;
+  if(!d.moved&&performance.now()-d.t<400)tap(e);
+}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',()=>{drag=null;flying=false});
+function tap(e){
+  const r=cv.getBoundingClientRect(),px=e.clientX-r.left+cam,py=e.clientY-r.top,gy=GY();
+  // Umhang antippen = ausziehen
+  if(S.cape&&Math.abs(px-(S.x-S.dir*14))<34&&py>gy-S.y-110&&py<gy-S.y){S.cape=false;flying=false;save();capeUI();say('Umhang aus! Tipp oben auf das Bild, dann ist er wieder da. 🔴');return}
+  const i=doors.findIndex(d=>Math.abs(px-d.x)<(d.big?70:58)&&py>gy-(d.big?210:170)&&py<gy+10);
+  if(i<0)return;
+  if(S.done.includes(i)){say('Hier warst du schon! ⭐ Weiter geht\'s!');return}
+  if(doors[i].big&&S.done.length<3){say('Der Erzfeind wartet! Schaff erst die anderen 3 Türen! 💪');return}
+  if(Math.abs(S.x-doors[i].x)<8&&S.y<1)openDoor(i);else{target=i;say('Super Jonah läuft zur Tür! 🏃')}
+}
+capeBtn.onclick=()=>{S.cape=true;save();capeUI();say('Umhang an! Jetzt kannst du fliegen! 🦸')};
+function openDoor(i){mode='auf';cur=i;openT=0;hint.style.opacity=0;capeUI()}
+function enter(i){const d=doors[i];if(d.kind==='kampf')startFight(d.foe);else if(d.kind==='boss')startFight('boss');else riddleRoom(d.kind==='entfuehrt')}
+
+// Zurück vor die Tür
+function out(won,msg){
+  hud.classList.remove('on');room.classList.remove('on');mode='laufen';openT=0;
+  if(won){if(!S.done.includes(cur))S.done.push(cur);save();showStars()}
+  else{S.x=doors[cur].x-110;S.y=40;S.vy=200;S.dir=1}
+  cur=-1;capeUI();say(msg);
+}
+
+// ---------- Kampf ----------
+let F=null;
+const FOES={robo:{name:'Robo-Rambo 🤖',hp:100,dmg:[7,11],speed:1.6},boss:{name:'Der Erzfeind 😈',hp:220,dmg:[9,14],speed:1.3}};
+function startFight(k){
+  const f=FOES[k];
+  F={k,name:f.name,hp:f.hp,max:f.hp,me:100,dmg:f.dmg,speed:f.speed,next:1.8,hitE:0,hitH:0,pose:'',poseT:0,laser:0,atk:0,cdL:0,end:0,shake:0};
+  $('enName').textContent=f.name;mode='kampf';hud.classList.add('on');bars();
+  say(k==='boss'?'Der Erzfeind! Der Endkampf beginnt! 💥':'Ein Roboter! Hau ihn um! 👊');
+}
+function bars(){$('hpH').style.width=Math.max(0,F.me)+'%';$('hpE').style.width=Math.max(0,F.hp/F.max*100)+'%';$('mLaser').disabled=F.cdL>0}
+function hitFoe(n,pose){
+  if(!F||F.end)return;F.hp-=n;F.hitE=.18;F.pose=pose;F.poseT=.25;F.shake=.2;bars();
+  if(F.hp<=0){F.end=1;setTimeout(()=>{const boss=F.k==='boss';if(boss)winLevel();else out(true,'Gewonnen! Robo-Rambo ist kaputt! ⭐')},900)}
+}
+$('mPunch').onclick=()=>hitFoe(8,'punch');
+$('mKick').onclick=()=>hitFoe(12,'kick');
+$('mLaser').onclick=()=>{if(F&&F.cdL<=0){F.laser=.45;F.cdL=3;hitFoe(20,'laser')}};
+function fightStep(dt){
+  if(!F)return;
+  F.hitE=Math.max(0,F.hitE-dt);F.hitH=Math.max(0,F.hitH-dt);F.poseT=Math.max(0,F.poseT-dt);F.laser=Math.max(0,F.laser-dt);F.atk=Math.max(0,F.atk-dt);F.shake=Math.max(0,F.shake-dt);
+  if(F.cdL>0){F.cdL-=dt;if(F.cdL<=0)bars()}
+  if(F.end)return;
+  F.next-=dt;
+  if(F.next<=0){F.next=F.speed+Math.random()*.8;F.atk=.3;F.me-=F.dmg[0]+Math.random()*(F.dmg[1]-F.dmg[0]);F.hitH=.2;bars();
+    if(F.me<=0){F.end=1;setTimeout(()=>out(false,'Autsch! Du bist rausgeflogen. Versuch es nochmal! 💪'),900)}}
+}
+function drawFight(){
+  const boss=F.k==='boss',gy=H*.72;
+  g.fillStyle=boss?'#2a1440':'#24364f';g.fillRect(0,0,W,H);
+  g.fillStyle=boss?'#3d1f5c':'#30496a';for(let i=0;i<W;i+=80)g.fillRect(i,0,40,gy);
+  g.fillStyle=boss?'#120a1e':'#1a2638';g.fillRect(0,gy,W,H-gy);
+  const s=Math.min(2.2,Math.max(1.3,H/320)),hx=W*.3,ex=W*.7,sh=F.shake>0?Math.sin(t*90)*5:0;
+  const lunge=F.poseT>0&&F.pose!=='laser'?W*.12:0,elunge=F.atk>0?-W*.1:0;
+  if(F.hitH>0){g.globalAlpha=.5}
+  hero(hx+lunge,gy,s,1,{cape:S.cape,punch:F.poseT>0&&F.pose==='punch',kick:F.poseT>0&&F.pose==='kick'});
+  g.globalAlpha=1;
+  foe(F.k,ex+elunge+sh,gy,boss?s*1.35:s,{hit:F.hitE,atk:F.atk>0});
+  if(F.laser>0){ // Laser aus den Augen
+    g.strokeStyle='#ff2a2a';g.lineWidth=6;g.shadowColor='#ff0';g.shadowBlur=18;
+    const ey=gy-86*s;g.beginPath();g.moveTo(hx+9*s,ey);g.lineTo(ex,ey+20*s);g.moveTo(hx+9*s,ey+4);g.lineTo(ex,ey+30*s);g.stroke();g.shadowBlur=0;
+  }
+  if(F.hitE>0){g.font='800 34px "Baloo 2",sans-serif';g.textAlign='center';g.fillStyle='#ffd23f';g.fillText(F.pose==='kick'?'WUMMS!':F.pose==='laser'?'ZAPP!':'POW!',ex,gy-150*s)}
+  if(F.end){g.font='800 48px "Baloo 2",sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(F.hp<=0?'GEWONNEN! 🎉':'K.O. 😵',W/2,H*.4)}
+}
+
+// ---------- Rätsel ----------
+const QUIZ=[
+  ['Was hat vier Beine und bellt?',['Hund','Katze','Fisch'],0],
+  ['Was ist nass und fällt vom Himmel?',['Regen','Sand','Brot'],0],
+  ['Welches Tier hat einen langen Rüssel?',['Elefant','Maus','Huhn'],0],
+  ['Was leuchtet nachts am Himmel?',['Mond','Baum','Auto'],0],
+  ['Was hat Blätter, ist aber kein Baum?',['Buch','Stein','Löffel'],0]
+];
+const WORDS=['HELD','TUER','BURG','LASER','STERN'];
+const TYPES=['rechnen','frage','wort','merken','suchen'];
+let R=null;
+function riddleRoom(kid){
+  const type=TYPES[Math.floor(Math.random()*TYPES.length)];
+  R={tries:3,kid,type};mode='raetsel';room.classList.add('on');
+  room.style.background=kid?'radial-gradient(circle at 50% 35%,#c2402a,#4a1410 75%)':'';
+  riddle();
+}
+function head(title){
+  const hearts='❤️'.repeat(R.tries)+'🤍'.repeat(3-R.tries);
+  return (R.kid?'<div class="villain">😈 🧑‍🍳⛓️</div><p><b>Erzfeind:</b> „Haha! Ich habe den Bäcker entführt! Löse mein Rätsel, sonst bleibt er bei mir!"</p>':'')+
+    '<h2>'+title+'</h2><div class="tries" aria-label="Versuche">'+hearts+'</div>';
+}
+function wrong(redo){
+  R.tries--;
+  if(R.tries<=0){out(false,R.kid?'Oh nein! Rausgeflogen. Rette den Bäcker beim nächsten Mal! 💪':'Rausgeflogen! Versuch die Tür nochmal! 💪');return}
+  redo();
+}
+function solved(){
+  box.innerHTML='<h2>Super gemacht! 🎉</h2>'+(R.kid?'<div class="villain">🧑‍🍳🙌</div><p>Der Bäcker ist frei! Danke, Super Jonah!</p>':'<p>Rätsel gelöst!</p>')+'<p style="font-size:44px;margin:0">⭐</p><button class="big" id="back">Zurück nach draußen 🚪</button>';
+  $('back').onclick=()=>out(true,'Weiter zur nächsten Tür! ➡️');
+}
+function riddle(){({rechnen,frage,wort,merken,suchen})[R.type]()}
+function choice(title,q,opts,ok){
+  box.innerHTML=head(title)+'<p>'+q+'</p><div class="opts">'+opts.map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('')+'</div>';
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>+b.dataset.i===ok?solved():wrong(riddle));
+}
+function rechnen(){const a=3+Math.floor(Math.random()*7),b=2+Math.floor(Math.random()*6),r=a+b,o=[r,r+1,r-2].sort(()=>Math.random()-.5);choice('Rechen-Rätsel 🔢','Wie viel ist <b>'+a+' + '+b+'</b>?',o,o.indexOf(r))}
+function frage(){const q=QUIZ[Math.floor(Math.random()*QUIZ.length)],o=q[1].map((x,i)=>[x,i]).sort(()=>Math.random()-.5);choice('Frage-Rätsel ❓',q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[2]))}
+function wort(){
+  const w=WORDS[Math.floor(Math.random()*WORDS.length)],ls=[...w].map((c,i)=>[c,i]).sort(()=>Math.random()-.5);let got='';
+  box.innerHTML=head('Wort-Rätsel 🔤')+'<p>Tippe die Buchstaben in der richtigen Reihenfolge! Tipp: '+({HELD:'Das bist du! 🦸',TUER:'Da gehst du durch 🚪',BURG:'Da wohnen Ritter 🏰',LASER:'Kommt aus deinen Augen 👀',STERN:'Leuchtet am Himmel ⭐'})[w]+'</p><div class="word" id="wd">_</div><div class="opts">'+ls.map(l=>'<button>'+l[0]+'</button>').join('')+'</div>';
+  box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    if(w[got.length]===b.textContent){got+=b.textContent;b.disabled=true;b.style.opacity=.3;$('wd').textContent=got;if(got===w)solved()}else wrong(wort)});
+}
+function merken(){
+  const cols=['#e8443a','#ffd23f','#4caf50','#2e9be0'],seq=[0,1,2,3].sort(()=>Math.random()-.5).slice(0,3);let pos=0,ready=false;
+  box.innerHTML=head('Merk-Rätsel 🧠')+'<p id="mt">Schau genau hin …</p><div class="opts">'+cols.map((c,i)=>'<button class="col" data-i="'+i+'" style="background:'+c+'" aria-label="Farbe '+(i+1)+'"></button>').join('')+'</div>';
+  const bs=[...box.querySelectorAll('.col')];
+  seq.forEach((k,n)=>{setTimeout(()=>bs[k]&&bs[k].classList.add('lit'),700+n*800);setTimeout(()=>bs[k]&&bs[k].classList.remove('lit'),1200+n*800)});
+  setTimeout(()=>{ready=true;const m=$('mt');if(m)m.textContent='Jetzt du! Gleiche Reihenfolge!'},700+seq.length*800);
+  bs.forEach(b=>b.onclick=()=>{if(!ready)return;if(+b.dataset.i===seq[pos]){pos++;b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),250);if(pos===seq.length)solved()}else wrong(merken)});
+}
+function suchen(){
+  const n=24,k=Math.floor(Math.random()*n),fill=['🌳','🌼','🍄','🪨','🌻','🌲'];
+  box.innerHTML=head('Such-Rätsel 🔍')+'<p>Finde den versteckten <b>Schlüssel 🔑</b>!</p><div class="grid">'+Array.from({length:n},(_,i)=>'<button data-i="'+i+'">'+(i===k?'🔑':fill[(i*7)%fill.length])+'</button>').join('')+'</div>';
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>+b.dataset.i===k?solved():(b.disabled=true,b.style.opacity=.3,R.tries--,R.tries<=0?out(false,'Rausgeflogen! Versuch die Tür nochmal! 💪'):box.querySelector('.tries').textContent='❤️'.repeat(R.tries)+'🤍'.repeat(3-R.tries)));
+}
+
+// ---------- Level geschafft ----------
+function winLevel(){
+  hud.classList.remove('on');if(!S.done.includes(cur))S.done.push(cur);save();showStars();
+  mode='raetsel';room.style.background='radial-gradient(circle at 50% 35%,#ffd86b,#ff9a3c 70%,#e2622a)';room.classList.add('on');
+  box.innerHTML='<h2>Level 1 geschafft! 🏆</h2><p>Du hast den Erzfeind besiegt, Super Jonah!</p><p style="font-size:50px;margin:0">🦸⭐⭐⭐⭐</p><p>Level 2 in den Bergen kommt bald … ⛰️</p><button class="big" id="again">Nochmal spielen 🔄</button>';
+  $('again').onclick=()=>{S.done=[];S.x=150;S.y=0;save();showStars();cur=-1;room.classList.remove('on');mode='laufen';capeUI();say('Los geht\'s, Super Jonah! 👉')};
+}
+
+// Spielstand bei neuer Version behalten
+window.claude?.hot?.snapshot?.(()=>({x:S.x,cape:S.cape,done:S.done}));
+function start(d){
+  if(d&&typeof d.x==='number')S.x=d.x;if(d&&Array.isArray(d.done))S.done=d.done;if(d&&typeof d.cape==='boolean')S.cape=d.cape;
+  resize();showStars();capeUI();cam=Math.max(0,S.x-W*.4);requestAnimationFrame(loop);
+  window.__sj={S,doors,get mode(){return mode},get F(){return F},get R(){return R}};
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
