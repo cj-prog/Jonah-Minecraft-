@@ -149,7 +149,8 @@ Nur weitere Tools und Dienste (Budget 5 € pro Tag). Claude-Sessions zählen ni
   vor dem Strahl), zweite Falle mit Ketten über dem Säure-Becken. v5: Blitz-Gehilfen des Erzfeinds (Name/Aussehen
   vorläufig), „SJ" nicht mehr spiegelverkehrt. v6: Erzfeind mit Gehilfen-Armee in Wellen. Als Nächstes:
   eigener Helfer für Super Jonah (kein Superheld). v7: Helfer „Theo" (normaler Junge, kämpft
-  schwächer mit, gibt Rätsel-Tipps; nur Vorname).
+  schwächer mit, gibt Rätsel-Tipps; nur Vorname). v8: Theo wartet am Haus (Theo-Knopf ruft ihn), neuer
+  Erfinder (noch ohne Namen) mit Werkstatt je Landschaft (7 Erfindungen) und Notfall-Drohne.
 - **Ideen-Liste (von Session 1, „Das kann das Spiel noch nicht")** · offen · für Jonahs Auswahl:
   Fahrzeuge/Achterbahnen in der eigenen Welt, reitbare Drachen, Gebäude mit Innenräumen nach
   Wunsch, Jahreszeiten, mehrere Zonen gleichzeitig („im Norden Winter, im Süden Wüste"),
