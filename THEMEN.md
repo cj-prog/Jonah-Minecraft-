@@ -162,7 +162,7 @@ Nur weitere Tools und Dienste (Budget 5 € pro Tag). Claude-Sessions zählen ni
   mit Blitz-Lina, Frosti und Felsbrocken-Ben (eigene Figuren), „Helden rufen" in Armee-Kämpfen.
   v17: Mond-Schloss des Erzfeinds, Raketen-Tür, Endkampf auf dem Mond. v18: Mond-Schloss mit
   Schlafsaal, Labor, Kerker und Thronsaal (Endkampf im Thronsaal). v19 („nur noch ein Erzfeind") gepusht
-  (df42520), Veröffentlichung hing zunächst – Prüfung geplant. Name für den Erzfeind: Jonah wählt
+  (df42520), Veröffentlichung hing zunächst; nach Nachtrag-Commit 5ffd3b7 online. Name für den Erzfeind: Jonah wählt
   aus Vorschlägen von Session 29.
 - **Ideen-Liste (von Session 1, „Das kann das Spiel noch nicht")** · offen · für Jonahs Auswahl:
   Fahrzeuge/Achterbahnen in der eigenen Welt, reitbare Drachen, Gebäude mit Innenräumen nach
