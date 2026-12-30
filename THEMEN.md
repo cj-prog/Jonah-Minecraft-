@@ -160,6 +160,8 @@ Nur weitere Tools und Dienste (Budget 5 € pro Tag). Claude-Sessions zählen ni
   noch verschlossen – wartet auf Jonahs Helden (Namen, Fähigkeiten). v15: Fahrstuhl im Schrank, eigener
   4-stelliger Geheim-Code (nur auf dem Gerät, Theo hilft beim Vergessen). v16: Portal-Raum → Helden-Basis
   mit Blitz-Lina, Frosti und Felsbrocken-Ben (eigene Figuren), „Helden rufen" in Armee-Kämpfen.
+  v17: Mond-Schloss des Erzfeinds, Raketen-Tür, Endkampf auf dem Mond. v18: Mond-Schloss mit
+  Schlafsaal, Labor, Kerker und Thronsaal (Endkampf im Thronsaal).
 - **Ideen-Liste (von Session 1, „Das kann das Spiel noch nicht")** · offen · für Jonahs Auswahl:
   Fahrzeuge/Achterbahnen in der eigenen Welt, reitbare Drachen, Gebäude mit Innenräumen nach
   Wunsch, Jahreszeiten, mehrere Zonen gleichzeitig („im Norden Winter, im Süden Wüste"),
