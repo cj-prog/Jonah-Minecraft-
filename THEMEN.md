@@ -14,6 +14,13 @@ oder Schlüssel hier.
 
 Jeder Punkt mit fester ID (`TT.MM-N`): Problem, Wege mit Folge, Empfehlung, fertige Antwort.
 
+**30.12-1 – Wo wohnt „Super Jona"?** (an Christian)
+- Weg A: als privates Artefakt in Claude (empfohlen für den Anfang): sofort spielbar, nicht
+  öffentlich, Jonah kann es mit Claude weiterbauen; teilen per Link möglich.
+- Weg B: eigenes Repo (z. B. bei `jonahs-kiste`) mit GitHub Pages wie JonahCraft: öffentlich,
+  offline-fähig, mit Versionen und Sessions wie bisher. Wechsel von A nach B geht später jederzeit.
+- Fertige Antwort: „30.12-1: Weg A"
+
 ## Entschieden
 
 - 15.11 – Christian – 15.11-1: Weg B – die Schlüssel der Eltern kommen mit in die
@@ -134,6 +141,10 @@ Nur weitere Tools und Dienste (Budget 5 € pro Tag). Claude-Sessions zählen ni
 - **29 – Neues Spiel** · in Arbeit (Besprechung) · Wunsch vom 30.12. · Session „29 Neues Spiel"
   (session_01ENoEgayNSkBfwkSVqEDzak), Branch `thema-29-neues-spiel`. Erst Idee und Plan besprechen,
   nichts an JonahCraft ändern. Eigenes Repo später, nach Absprache mit Christian.
+  30.12.: Plan von Jonah bestätigt – „Super Jona": roter Superheld mit Umhang (an/aus, fliegen nur
+  mit Umhang), Laser-Augen; wischen durch Wiese/Berge/Schloss, Türen → Kampf oder Rätsel;
+  Levelende Kampf gegen Erzfeind, 10 Level. Jonah möchte es als Artefakt in Claude; Session 29 baut
+  ein Probe-Level als privates Artefakt. Frage 30.12-1 an Christian: Artefakt oder eigenes Repo.
 - **Ideen-Liste (von Session 1, „Das kann das Spiel noch nicht")** · offen · für Jonahs Auswahl:
   Fahrzeuge/Achterbahnen in der eigenen Welt, reitbare Drachen, Gebäude mit Innenräumen nach
   Wunsch, Jahreszeiten, mehrere Zonen gleichzeitig („im Norden Winter, im Süden Wüste"),
